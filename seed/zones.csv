@@ -1,0 +1,7 @@
+zoneId,name,group,type,travelMinLow,travelMinHigh,note
+pacific_star,Pacific Star,PJ,home,12,13,"approx, traffic varies"
+ryan_miho,Ryan & Miho,PJ,home,12,12,"approx, traffic varies"
+southlink_southview,SouthLink & SouthView,Bangsar-South,home,8,11,"approx, traffic varies"
+on_campus,On-campus dormitory,UM,home,5,10,campus bus or short car trip
+kl_gateway,KL Gateway Residence,Kerinchi,home,8,8,"approx, traffic varies"
+fsktm,FSKTM,UM,campus,0,0,campus end of every trip
