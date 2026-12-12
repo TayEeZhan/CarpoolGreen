@@ -1,0 +1,222 @@
+{
+  "emissionFactors": {
+    "car": {
+      "kgCO2PerKm": 0.171,
+      "source": "UK DEFRA 2024 Average Petrol Car",
+      "updated": "2026-12-10"
+    }
+  },
+  "zones": {
+    "pj_sec17": {
+      "name": "Petaling Jaya Section 17",
+      "type": "home",
+      "lat": 3.1205,
+      "lng": 101.6345,
+      "group": "PJ"
+    },
+    "bangsar": {
+      "name": "Bangsar South / Kerinchi",
+      "type": "home",
+      "lat": 3.1112,
+      "lng": 101.6669,
+      "group": "Bangsar"
+    },
+    "fsktm": {
+      "name": "FSKTM (Faculty of Computer Science & IT)",
+      "type": "campus",
+      "lat": 3.1282,
+      "lng": 101.6505,
+      "group": "UM-North"
+    },
+    "kk12": {
+      "name": "KK12 (Kolej Kediaman Raja Dr. Nazrin Shah)",
+      "type": "campus",
+      "lat": 3.1296,
+      "lng": 101.6558,
+      "group": "UM-North"
+    }
+  },
+  "zoneDistances": {
+    "pj_sec17_fsktm": {
+      "km": 5.2,
+      "tollRM": 0.0
+    },
+    "bangsar_kk12": {
+      "km": 4.8,
+      "tollRM": 0.0
+    }
+  },
+  "colleges": {
+    "KK12": {
+      "name": "Kolej Kediaman 12 (Raja Dr. Nazrin Shah)",
+      "co2SavedKg": 42.6
+    },
+    "KK8": {
+      "name": "Kolej Kediaman 8 (Kinabalu)",
+      "co2SavedKg": 35.8
+    },
+    "off-campus": {
+      "name": "Off-Campus Commuters",
+      "co2SavedKg": 68.4
+    }
+  },
+  "users": {
+    "uid_driver_01": {
+      "name": "Aina Sofea",
+      "email": "u2104512@siswa.um.edu.my",
+      "phone": "012-3456789",
+      "faculty": "FSKTM",
+      "collegeId": "off-campus",
+      "homeZoneId": "pj_sec17",
+      "gender": "F",
+      "role": "driver",
+      "driverStatus": "verified",
+      "ratingSum": 68,
+      "ratingCount": 14,
+      "co2SavedKg": 24.5,
+      "showOnLeaderboard": true
+    },
+    "uid_driver_02": {
+      "name": "Marcus Lim",
+      "email": "u2201988@siswa.um.edu.my",
+      "phone": "016-9876543",
+      "faculty": "FK",
+      "collegeId": "KK8",
+      "homeZoneId": "bangsar",
+      "gender": "M",
+      "role": "driver",
+      "driverStatus": "verified",
+      "ratingSum": 42,
+      "ratingCount": 9,
+      "co2SavedKg": 19.2,
+      "showOnLeaderboard": true
+    },
+    "uid_passenger_01": {
+      "name": "Wei Jie Tan",
+      "email": "u2308811@siswa.um.edu.my",
+      "phone": "011-22334455",
+      "faculty": "FSKTM",
+      "collegeId": "KK12",
+      "homeZoneId": "pj_sec17",
+      "gender": "M",
+      "role": "passenger",
+      "driverStatus": "none",
+      "ratingSum": 30,
+      "ratingCount": 6,
+      "co2SavedKg": 14.8,
+      "showOnLeaderboard": true
+    }
+  },
+  "vehicles": {
+    "veh_01": {
+      "ownerUid": "uid_driver_01",
+      "plateMasked": "V** 1234",
+      "model": "Perodua Myvi",
+      "colour": "White",
+      "seats": 3
+    },
+    "veh_02": {
+      "ownerUid": "uid_driver_02",
+      "plateMasked": "W** 5678",
+      "model": "Proton Saga",
+      "colour": "Silver",
+      "seats": 2
+    }
+  },
+  "trips": {
+    "trip_01": {
+      "driverUid": "uid_driver_01",
+      "driverName": "Aina Sofea",
+      "driverGender": "F",
+      "vehicleId": "veh_01",
+      "originZoneId": "pj_sec17",
+      "destZoneId": "fsktm",
+      "date": "2026-12-14",
+      "departMin": 480,
+      "seatsTotal": 3,
+      "seatsLeft": 2,
+      "costPerPax": 1.0,
+      "repeatDays": [1, 2, 3],
+      "status": "open",
+      "sameGenderOnly": false
+    },
+    "trip_02": {
+      "driverUid": "uid_driver_02",
+      "driverName": "Marcus Lim",
+      "driverGender": "M",
+      "vehicleId": "veh_02",
+      "originZoneId": "bangsar",
+      "destZoneId": "kk12",
+      "date": "2026-12-14",
+      "departMin": 510,
+      "seatsTotal": 2,
+      "seatsLeft": 2,
+      "costPerPax": 1.0,
+      "repeatDays": [1, 3, 5],
+      "status": "open",
+      "sameGenderOnly": true
+    }
+  },
+  "bookings": {
+    "booking_01": {
+      "tripId": "trip_01",
+      "driverUid": "uid_driver_01",
+      "passengerUid": "uid_passenger_01",
+      "status": "completed",
+      "driverPhone": "012-3456789",
+      "passengerPhone": "011-22334455",
+      "createdAt": "2026-12-07T07:45:00+08:00",
+      "updatedAt": "2026-12-07T08:25:00+08:00"
+    }
+  },
+  "ratings": {
+    "booking_01_uid_passenger_01": {
+      "bookingId": "booking_01",
+      "fromUid": "uid_passenger_01",
+      "toUid": "uid_driver_01",
+      "stars": 5,
+      "comment": "Punctual and safe driving from Sec 17 to FSKTM!",
+      "createdAt": "2026-12-07T08:30:00+08:00"
+    }
+  },
+  "carbonLogs": {
+    "log_01": {
+      "bookingId": "booking_01",
+      "tripId": "trip_01",
+      "uid": "uid_passenger_01",
+      "role": "passenger",
+      "collegeId": "KK12",
+      "facultyId": "FSKTM",
+      "kmShared": 5.2,
+      "kgCO2PerKm": 0.171,
+      "co2SavedKg": 0.89,
+      "createdAt": "2026-12-07T08:25:00+08:00"
+    }
+  },
+  "searchLogs": {
+    "slog_01": {
+      "uid": "uid_passenger_01",
+      "originZoneId": "pj_sec17",
+      "destZoneId": "fsktm",
+      "dayOfWeek": 1,
+      "departMin": 480,
+      "createdAt": "2026-12-01T07:50:00+08:00"
+    },
+    "slog_02": {
+      "uid": "uid_passenger_01",
+      "originZoneId": "pj_sec17",
+      "destZoneId": "fsktm",
+      "dayOfWeek": 2,
+      "departMin": 485,
+      "createdAt": "2026-12-02T07:55:00+08:00"
+    },
+    "slog_03": {
+      "uid": "uid_passenger_01",
+      "originZoneId": "pj_sec17",
+      "destZoneId": "fsktm",
+      "dayOfWeek": 3,
+      "departMin": 475,
+      "createdAt": "2026-12-03T07:45:00+08:00"
+    }
+  }
+}
