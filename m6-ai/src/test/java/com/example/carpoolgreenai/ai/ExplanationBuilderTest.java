@@ -3,6 +3,7 @@ package com.example.carpoolgreenai.ai;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
 
+import com.example.carpoolgreenai.data.model.DriverTrip;
 import com.example.carpoolgreenai.data.model.SearchLog;
 import com.example.carpoolgreenai.data.model.Suggestion;
 import com.example.carpoolgreenai.util.CsvLoader;
@@ -32,6 +33,15 @@ public class ExplanationBuilderTest {
         assertEquals("7:35", ExplanationBuilder.formatTime(455));
         assertEquals("17:00", ExplanationBuilder.formatTime(1020));
         assertEquals("8:05", ExplanationBuilder.formatTime(485));
+        assertEquals("Error", ExplanationBuilder.formatTime(-5));      // bad data
+        assertEquals("Error", ExplanationBuilder.formatTime(1440));    // 24:00 is not a valid time
+    }
+
+    @Test
+    public void badDayShowsError() {
+        assertEquals("Fri", ExplanationBuilder.dayName(5));
+        assertEquals("Error", ExplanationBuilder.dayName(0));
+        assertEquals("Error", ExplanationBuilder.dayName(9));
     }
 
     @Test
@@ -47,9 +57,9 @@ public class ExplanationBuilderTest {
 
     @Test
     public void p01Co2UsesFormula() {
-        // 6 rides/week × 8 km × 0.17 kg/km × 4 weeks = 32.64 kg
-        assertEquals(32.64, ExplanationBuilder.co2SavedPerMonthKg(topFor("P01")), 0.001);
-        assertTrue(topFor("P01").getExplanation().contains("32.6 kg CO2 a month"));
+        // 6 rides/week × 8 km × 0.171 kg/km × 4 weeks = 32.832 kg
+        assertEquals(32.832, ExplanationBuilder.co2SavedPerMonthKg(topFor("P01")), 0.001);
+        assertTrue(topFor("P01").getExplanation().contains("32.8 kg CO2 a month"));
     }
 
     @Test

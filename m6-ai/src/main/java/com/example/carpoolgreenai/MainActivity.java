@@ -18,6 +18,7 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.example.carpoolgreenai.ai.DriverMatcher;
+import com.example.carpoolgreenai.ai.ExplanationBuilder;
 import com.example.carpoolgreenai.ai.Pattern;
 import com.example.carpoolgreenai.ai.PatternLearner;
 import com.example.carpoolgreenai.data.model.DriverTrip;
@@ -33,7 +34,6 @@ import java.util.List;
 
 public class MainActivity extends AppCompatActivity {
 
-    private static final String[] DAY_NAMES = {"", "Mon", "Tue", "Wed", "Thu"};
 
     private List<SearchLog> logs = new ArrayList<>();
     private List<DriverTrip> trips = new ArrayList<>();
@@ -120,7 +120,7 @@ public class MainActivity extends AppCompatActivity {
 
     private String daysText(Suggestion s) {
         List<String> names = new ArrayList<>();
-        for (int d : s.getMatchedDays()) names.add(DAY_NAMES[d]);
+        for (int d : s.getMatchedDays()) names.add(ExplanationBuilder.dayName(d));
         return String.join(", ", names);
     }
 }

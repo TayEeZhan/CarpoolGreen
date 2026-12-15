@@ -15,11 +15,11 @@ import java.util.Map;
  */
 public class ExplanationBuilder {
 
-    //replace with SI Juntian's factor (with a cited source).
-    public static final double KG_CO2_PER_KM = 0.17;
+    // UK DEFRA 2024, average petrol car (team database: emissionFactors.car).
+    public static final double KG_CO2_PER_KM = 0.171;
     public static final int WEEKS_PER_MONTH = 4;
 
-    private static final String[] DAY_NAMES = {"", "Mon", "Tue", "Wed", "Thu"};
+    private static final String[] DAY_NAMES = {"", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"};
 
     private static final Map<String, String> ZONE_NAMES = new HashMap<>();
     //one-way km from each home zone to FSKTM. Need replace with real distances.
@@ -40,6 +40,17 @@ public class ExplanationBuilder {
         ZONE_KM.put("kl_gateway", 8.0);
     }
 
+    /** Add or update a zone from the database: display name and one-way km to campus (0 if unknown). */
+    public static void setZone(String zoneId, String name, double kmToCampus) {
+        ZONE_NAMES.put(zoneId, name);
+        if (kmToCampus > 0) ZONE_KM.put(zoneId, kmToCampus);
+    }
+
+    /** 1 = Mon ... 7 = Sun; anything else is shown as "Error" instead of crashing. */
+    public static String dayName(int dayOfWeek) {
+        return (dayOfWeek >= 1 && dayOfWeek < DAY_NAMES.length) ? DAY_NAMES[dayOfWeek] : "Error";
+    }
+
     public static String build(Suggestion s) {
         // Which trips: "Pacific Star → FSKTM at 7:35 and FSKTM → Pacific Star at 17:00"
         List<String> tripTexts = new ArrayList<>();
@@ -50,7 +61,7 @@ public class ExplanationBuilder {
 
         // Which days: "Mon, Tue, Wed"
         List<String> dayTexts = new ArrayList<>();
-        for (int d : s.getMatchedDays()) dayTexts.add(DAY_NAMES[d]);
+        for (int d : s.getMatchedDays()) dayTexts.add(dayName(d));
 
         // CO2 saved per month
         double kg = co2SavedPerMonthKg(s);
@@ -80,7 +91,9 @@ public class ExplanationBuilder {
     }
 
     // 455 -> "7:35", 1020 -> "17:00"
+    // A time outside 0:00-23:59 is shown as "Error" instead of a wrong time.
     static String formatTime(int departMin) {
+        if (departMin < 0 || departMin >= 24 * 60) return "Error";
         return (departMin / 60) + ":" + String.format(Locale.US, "%02d", departMin % 60);
     }
 }
