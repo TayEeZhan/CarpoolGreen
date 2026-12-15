@@ -3,6 +3,7 @@ package com.example.carpoolgreenai.ai;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
 
+import com.example.carpoolgreenai.data.model.DriverTrip;
 import com.example.carpoolgreenai.data.model.SearchLog;
 import com.example.carpoolgreenai.data.model.Suggestion;
 import com.example.carpoolgreenai.util.CsvLoader;
