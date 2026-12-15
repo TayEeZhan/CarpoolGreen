@@ -15,7 +15,7 @@
   </defs>
   <rect width="1600" height="1060" fill="#FFFFFF"/>
   <text x="40" y="50" class="t">CarpoolGreen: system architecture and AI data flow</text>
-  <text x="40" y="78" class="s">T18 · Android (Java) + Firebase · v1, 8 Dec 2026 · collection names follow spec §6; final fields come from the T17 database design</text>
+  <text x="40" y="78" class="s">T18 · Android (Java) + Firebase · v2, 16 Dec 2026 · collection names follow the T17 database design (database/DATABASE_SCHEMA.md)</text>
 
   <!-- Android app -->
   <rect x="40" y="100" width="930" height="560" rx="14" fill="#F1F8E9" stroke="#558B2F" stroke-width="2"/>
@@ -43,7 +43,7 @@
   <text x="76" y="466" class="h" font-size="16">CostShareCalculator (M2)</text>
   <text x="76" y="488" class="s">(km × RM/km + toll) ÷ (passengers + 1)</text>
   <text x="76" y="506" class="s">rounded to nearest RM0.50</text>
-  <text x="76" y="524" class="s">inputs from zoneDistances, settings/fuel</text>
+  <text x="76" y="524" class="s">km, toll: zoneDistances · RM/km: constant</text>
   <rect x="355" y="440" width="270" height="96" rx="8" fill="#fff" stroke="#7CB342"/>
   <text x="371" y="466" class="h" font-size="16">MatchRanker (M3)</text>
   <text x="371" y="488" class="s">same zone group, seats left &gt; 0</text>
@@ -70,8 +70,8 @@
   <text x="1096" y="274" class="s">users · driverVerifications · vehicles</text>
   <text x="1096" y="294" class="s">trips (origin/dest zone, date, departMin, seats, repeat, status)</text>
   <text x="1096" y="314" class="s">bookings · chats/{bookingId}/messages · ratings</text>
-  <text x="1096" y="334" class="s">carbonLog · colleges (CO₂ totals)</text>
-  <text x="1096" y="354" class="s">zones · zoneDistances · settings · emissionFactors</text>
+  <text x="1096" y="334" class="s">carbonLogs · colleges (CO₂ totals)</text>
+  <text x="1096" y="354" class="s">zones · zoneDistances · emissionFactors</text>
   <text x="1096" y="374" class="s">searchLogs (input to M6 AI)</text>
   <text x="1096" y="398" class="s">composite index on (originZoneId, destZoneId, date, status) for NFR1</text>
   <rect x="1080" y="432" width="460" height="64" rx="8" fill="#fff" stroke="#FBC02D"/>
