@@ -22,7 +22,7 @@ public class ExplanationBuilder {
     private static final String[] DAY_NAMES = {"", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"};
 
     private static final Map<String, String> ZONE_NAMES = new HashMap<>();
-    //one-way km from each home zone to FSKTM. Need replace with real distances.
+    //one-way km from each home zone to FSKTM. Real value from database zoneDistances.
     private static final Map<String, Double> ZONE_KM = new HashMap<>();
 
     static {
