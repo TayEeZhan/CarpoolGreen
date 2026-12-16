@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:padding="12dp">
+
+    <!-- FR4.3: One-Tap Share Trip Details Button -->
+    <Button
+        android:id="@+id/btnShareTrip"
+        android:layout_width="0dp"
+        android:layout_height="48dp"
+        android:layout_marginEnd="10dp"
+        android:layout_weight="1"
+        android:backgroundTint="#1976D2"
+        android:text="Share Trip"
+        android:textColor="@android:color/white"
+        android:textStyle="bold" />
+
+    <!-- FR4.4: Emergency SOS Button (UM Security) -->
+    <Button
+        android:id="@+id/btnSosEmergency"
+        android:layout_width="wrap_content"
+        android:layout_height="48dp"
+        android:backgroundTint="#D32F2F"
+        android:minWidth="96dp"
+        android:text="SOS"
+        android:textColor="@android:color/white"
+        android:textStyle="bold" />
+
+</LinearLayout>
