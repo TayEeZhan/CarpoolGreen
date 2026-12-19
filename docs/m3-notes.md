@@ -1,4 +1,6 @@
 M3 notes
+
+
 B2–B4 · Skeleton (Day 2)
 Package: com.carpoolgreen.
 Ee Zhan already uses data.model and util, the same names as the B4 table.
