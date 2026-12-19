@@ -1,4 +1,6 @@
 M3 notes
+
+
 B2–B4 · Skeleton (Day 2)
 Package: com.carpoolgreen.
 Ee Zhan already uses data.model and util, the same names as the B4 table.
@@ -84,5 +86,8 @@ Read and send work only when the booking is confirmed or completed.
 
 
 F5 · Rules (Day 6 and Day 8)
+<<<<<<< HEAD
 
+=======
+>>>>>>> 6bf7e378c2ada2c91f523d7a1b43720d451da71c
 Security problems to fix with Pei Shing: the phone is readable by everyone (Q5), and any user can change any trip's seatsLeft (Q6).
