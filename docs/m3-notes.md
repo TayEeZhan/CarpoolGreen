@@ -1,9 +1,11 @@
 M3 notes
 
 
+
 B2–B4 · Skeleton (Day 2)
 Package: com.carpoolgreen.
 Ee Zhan already uses data.model and util, the same names as the B4 table.
+
 
 
 E1 · Test accounts and test data (Day 4)
@@ -19,11 +21,13 @@ seatsLeft, costPerPax, repeatDays, status, sameGenderOnly, createdAt.
 Zone IDs and groups aren't agreed yet. Waiting for Pei Shing and Zhi Xuan (Pei Shing Q7). T-F needs two home zones in the same group.
 
 
+
 E2 · TripRanker (Day 4)
 
 Rating average = ratingSum / ratingCount. Use 3.0 when ratingCount is 0.
 
 Time is departMin (int). The window is Math.abs(departMin - wantedMin) <= 15.
+
 
 
 E3–E5 · Search screen, search repository, results (Day 5)
@@ -45,6 +49,7 @@ searchLogs fields: uid (must be your own UID), originZoneId, destZoneId, dayOfWe
 dayOfWeek is 1 = Mon … 7 = Sun. Convert from Calendar with DayUtil.toTeamDay() and use a UTC calendar.
 
 
+
 E6 · Request seat (Day 6)
 
 Booking ID: tripId + "_" + myUid.
@@ -56,6 +61,7 @@ Same-gender trips need driverGender on the trip. Waiting for Ee Zhan (Q4).
 tx.get on a new booking is denied. Waiting for Pei Shing (Q4).
 
 A request after a cancel is denied. Waiting for Pei Shing (Q3).
+
 
 
 E7 · Accept / reject / cancel (Day 6)
@@ -73,9 +79,11 @@ Set updatedAt on every update.
 Phones show only when the booking is confirmed (NFR2).
 
 
+
 E8 · Ride completed (Day 7)
 
 The driver may change confirmed to completed.
+
 
 
 E9 · Chat (Day 7)
@@ -83,6 +91,7 @@ E9 · Chat (Day 7)
 Path chats/{bookingId}/messages, fields senderUid (= me), text (≤ 500), sentAt.
 
 Read and send work only when the booking is confirmed or completed.
+
 
 
 F5 · Rules (Day 6 and Day 8)
